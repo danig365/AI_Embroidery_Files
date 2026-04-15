@@ -162,6 +162,7 @@ export const createCheckoutSession = async (packageId) => {
   try {
     const response = await api.post("/payment/create-checkout/", {
       package_id: packageId,
+      frontend_origin: window.location.origin,
     });
     return response.data;
   } catch (error) {
@@ -302,6 +303,43 @@ export const getFeatureUsageStats = async () => {
 
 export const getTokenCosts = async () => {
   const response = await api.get("/tokens/costs/");
+  return response.data;
+};
+
+// Blog APIs (Public)
+export const getBlogPosts = async (page = 1, perPage = 9) => {
+  const response = await api.get(`/blog/?page=${page}&per_page=${perPage}`);
+  return response.data;
+};
+
+export const getBlogPost = async (slug) => {
+  const response = await api.get(`/blog/${slug}/`);
+  return response.data;
+};
+
+// Blog APIs (Admin)
+export const getAdminBlogPosts = async (statusFilter) => {
+  const url = statusFilter ? `/admin/blog/?status=${statusFilter}` : "/admin/blog/";
+  const response = await api.get(url);
+  return response.data;
+};
+
+export const createBlogPost = async (formData) => {
+  const response = await api.post("/admin/blog/", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return response.data;
+};
+
+export const updateBlogPost = async (postId, formData) => {
+  const response = await api.put(`/admin/blog/${postId}/`, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return response.data;
+};
+
+export const deleteBlogPost = async (postId) => {
+  const response = await api.delete(`/admin/blog/${postId}/`);
   return response.data;
 };
 

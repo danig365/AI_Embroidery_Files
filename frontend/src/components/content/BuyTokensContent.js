@@ -60,6 +60,7 @@ function BuyTokensContent() {
       const response = await api.post("/payment/create-checkout/", {
         package_id: packageId,
         currency: currency,
+        frontend_origin: window.location.origin,
       });
 
       if (response.data.checkout_url) {

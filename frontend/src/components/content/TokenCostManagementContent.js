@@ -8,6 +8,7 @@ function TokenCostManagementContent() {
   const [costs, setCosts] = useState({
     ai_image_generation: 2,
     order_placement: 1,
+    welcome_tokens: 50,
     embroidery_preview: 1,
     text_addition: 1,
   });
@@ -92,6 +93,12 @@ function TokenCostManagementContent() {
       label: t("tokenCost.orderPlacement"),
       description: t("tokenCost.orderPlacementDesc"),
       icon: "📦",
+    },
+    {
+      key: "welcome_tokens",
+      label: t("tokenCost.welcomeTokens"),
+      description: t("tokenCost.welcomeTokensDesc"),
+      icon: "🎁",
     },
   ];
 

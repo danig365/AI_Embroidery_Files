@@ -24,6 +24,7 @@ import { LoadingOverlay } from '../LoadingSpinner';
 import TokenManagementContent from './TokenManagementContent';
 import TokenCostManagementContent from './TokenCostManagementContent';
 import EmbroiderySizePricingContent from './EmbroiderySizePricingContent';
+import BlogManagementContent from './BlogManagementContent';
 import './ContentStyles.css';
 
 function AdminDashboardContent({ onChatClick }) {
@@ -428,6 +429,27 @@ function AdminDashboardContent({ onChatClick }) {
               >
                 <Package size={14} />
                 {t("adminDashboard.tabSizePricing")}
+              </button>
+              <button
+                onClick={() => setActiveTab("blog")}
+                style={{
+                  padding: "12px 16px",
+                  background: "none",
+                  border: "none",
+                  borderBottom: activeTab === "blog" ? "2px solid #667eea" : "none",
+                  fontSize: "12px",
+                  fontWeight: "600",
+                  color: activeTab === "blog" ? "#667eea" : "#6b7280",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  marginBottom: "-2px",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <FileText size={14} />
+                {t("adminDashboard.tabBlog")}
               </button>
             </div>
           </div>
@@ -1603,6 +1625,9 @@ function AdminDashboardContent({ onChatClick }) {
       
       {/* Size Pricing Tab */}
       {activeTab === "size-pricing" && <EmbroiderySizePricingContent />}
+
+      {/* Blog Tab */}
+      {activeTab === "blog" && <BlogManagementContent />}
         </div>
       </div>
     </div>

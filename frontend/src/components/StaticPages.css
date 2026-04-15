@@ -1,0 +1,382 @@
+/* ==========================================
+   STATIC PAGES (Privacy, About) - MOBILE FIRST
+   ========================================== */
+
+/* Page Hero Banner */
+.sp-hero {
+  background: var(--lp-gradient, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+  padding: 100px 16px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sp-hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    radial-gradient(circle at 25% 50%, white 1px, transparent 1px),
+    radial-gradient(circle at 75% 30%, white 1px, transparent 1px);
+  background-size: 60px 60px, 80px 80px;
+}
+
+.sp-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.sp-hero h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  margin: 0 0 8px;
+  letter-spacing: -0.3px;
+}
+
+.sp-hero p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+/* Main Content Area */
+.sp-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 16px 60px;
+}
+
+/* Table of Contents */
+.sp-toc {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.sp-toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 0 0 12px;
+}
+
+.sp-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-toc-list a {
+  font-size: 14px;
+  color: #667eea;
+  text-decoration: none;
+  padding: 4px 0;
+  display: block;
+  transition: color 0.2s;
+}
+
+.sp-toc-list a:hover {
+  color: #764ba2;
+}
+
+/* Sections */
+.sp-section {
+  margin-bottom: 36px;
+}
+
+.sp-section h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 12px;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-section-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sp-section p,
+.sp-section li {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.8;
+  margin: 0 0 10px;
+}
+
+.sp-section ul {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+}
+
+.sp-section li {
+  margin-bottom: 6px;
+}
+
+.sp-section strong {
+  color: #1f2937;
+}
+
+.sp-last-updated {
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* About page specific */
+.sp-mission {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+.sp-mission-tag {
+  display: inline-flex;
+  padding: 4px 14px;
+  background: rgba(102, 126, 234, 0.08);
+  color: #667eea;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 16px;
+}
+
+.sp-mission h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1f2937;
+  margin: 0 0 12px;
+  letter-spacing: -0.3px;
+}
+
+.sp-mission p {
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Info Cards Grid */
+.sp-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.sp-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px 20px;
+  transition: all 0.3s ease;
+}
+
+.sp-card:hover {
+  border-color: rgba(102, 126, 234, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.sp-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.sp-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 8px;
+}
+
+.sp-card p {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Stats Bar */
+.sp-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+  padding: 32px 20px;
+  background: #f9fafb;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+.sp-stat {
+  text-align: center;
+}
+
+.sp-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #667eea;
+}
+
+.sp-stat-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* Values List */
+.sp-values {
+  margin-bottom: 48px;
+}
+
+.sp-values h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1f2937;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.sp-value-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.sp-value-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sp-value-item h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 4px;
+}
+
+.sp-value-item p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   TABLET (644px+)
+   ========================================== */
+@media (min-width: 644px) {
+  .sp-hero {
+    padding: 120px 32px 56px;
+  }
+
+  .sp-hero h1 {
+    font-size: 36px;
+  }
+
+  .sp-content {
+    padding: 48px 32px 80px;
+  }
+
+  .sp-section h2 {
+    font-size: 22px;
+  }
+
+  .sp-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .sp-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .sp-mission h2 {
+    font-size: 30px;
+  }
+}
+
+/* ==========================================
+   DESKTOP (1024px+)
+   ========================================== */
+@media (min-width: 1024px) {
+  .sp-hero {
+    padding: 140px 48px 64px;
+  }
+
+  .sp-hero h1 {
+    font-size: 42px;
+  }
+
+  .sp-hero p {
+    font-size: 17px;
+  }
+
+  .sp-content {
+    padding: 64px 32px 100px;
+  }
+
+  .sp-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .sp-card {
+    padding: 32px 24px;
+  }
+
+  .sp-stat-value {
+    font-size: 36px;
+  }
+
+  .sp-mission h2 {
+    font-size: 34px;
+  }
+}

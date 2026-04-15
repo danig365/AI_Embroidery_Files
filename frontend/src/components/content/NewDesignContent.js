@@ -84,6 +84,7 @@ function NewDesignContent({ onTokenUpdate }) {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const generationInFlightRef = useRef(false);
 
   // Load token costs and restore design state on component mount
   useEffect(() => {
@@ -150,6 +151,12 @@ function NewDesignContent({ onTokenUpdate }) {
       return;
     }
 
+    if (generationInFlightRef.current || loading) {
+      return;
+    }
+
+    generationInFlightRef.current = true;
+
     setLoading(true);
     setMessage("");
 
@@ -196,6 +203,7 @@ function NewDesignContent({ onTokenUpdate }) {
       setMessage(t("newDesign.generationFailedRetry"));
     } finally {
       setLoading(false);
+      generationInFlightRef.current = false;
     }
   };
 
@@ -422,10 +430,6 @@ function NewDesignContent({ onTokenUpdate }) {
               )}
             </div>
           )}
-
-
-
-
 
           {activeTab === 1 && (
             // Tab 2: Machine Settings - Display embroidery preview from AI generation

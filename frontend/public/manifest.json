@@ -3,13 +3,18 @@
   "name": "AI Embroidery Files",
   "icons": [
     {
-      "src": "WhatsApp%20Image%202026-02-25%20at%206.08.01%20AM.jpeg",
-      "type": "image/jpeg",
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
       "sizes": "512x512"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#667eea",
   "background_color": "#ffffff"
 }
