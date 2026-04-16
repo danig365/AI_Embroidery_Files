@@ -132,10 +132,6 @@ function LandingPage() {
               <div className="lp-hero-stat-value">17</div>
               <div className="lp-hero-stat-label">{t("landing.statBrands")}</div>
             </div>
-            <div className="lp-hero-stat">
-              <div className="lp-hero-stat-value">50</div>
-              <div className="lp-hero-stat-label">{t("landing.statFreeTokens")}</div>
-            </div>
           </div>
         </div>
       </section>

@@ -343,4 +343,26 @@ export const deleteBlogPost = async (postId) => {
   return response.data;
 };
 
+// User Management APIs (Admin)
+export const getAdminUsers = async (search) => {
+  const url = search ? `/admin/users/?search=${encodeURIComponent(search)}` : "/admin/users/";
+  const response = await api.get(url);
+  return response.data;
+};
+
+export const updateAdminUser = async (userId, data) => {
+  const response = await api.put(`/admin/users/${userId}/`, data);
+  return response.data;
+};
+
+export const deleteAdminUser = async (userId) => {
+  const response = await api.delete(`/admin/users/${userId}/`);
+  return response.data;
+};
+
+export const resetAdminUserPassword = async (userId, newPassword) => {
+  const response = await api.post(`/admin/users/${userId}/reset-password/`, { new_password: newPassword });
+  return response.data;
+};
+
 export default api;

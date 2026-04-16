@@ -25,6 +25,7 @@ import TokenManagementContent from './TokenManagementContent';
 import TokenCostManagementContent from './TokenCostManagementContent';
 import EmbroiderySizePricingContent from './EmbroiderySizePricingContent';
 import BlogManagementContent from './BlogManagementContent';
+import UserManagementContent from './UserManagementContent';
 import './ContentStyles.css';
 
 function AdminDashboardContent({ onChatClick }) {
@@ -450,6 +451,27 @@ function AdminDashboardContent({ onChatClick }) {
               >
                 <FileText size={14} />
                 {t("adminDashboard.tabBlog")}
+              </button>
+              <button
+                onClick={() => setActiveTab("users")}
+                style={{
+                  padding: "12px 16px",
+                  background: "none",
+                  border: "none",
+                  borderBottom: activeTab === "users" ? "2px solid #667eea" : "none",
+                  fontSize: "12px",
+                  fontWeight: "600",
+                  color: activeTab === "users" ? "#667eea" : "#6b7280",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  marginBottom: "-2px",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <User size={14} />
+                {t("adminDashboard.tabUsers")}
               </button>
             </div>
           </div>
@@ -1628,6 +1650,9 @@ function AdminDashboardContent({ onChatClick }) {
 
       {/* Blog Tab */}
       {activeTab === "blog" && <BlogManagementContent />}
+
+      {/* Users Tab */}
+      {activeTab === "users" && <UserManagementContent />}
         </div>
       </div>
     </div>

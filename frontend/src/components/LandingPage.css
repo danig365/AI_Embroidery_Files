@@ -90,9 +90,9 @@
 }
 
 .lp-nav-link {
-  display: none;
-  padding: 8px 16px;
-  font-size: 14px;
+  display: inline-flex;
+  padding: 6px 10px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--lp-text-light);
   text-decoration: none;
@@ -129,11 +129,9 @@
   background: rgba(102, 126, 234, 0.06);
 }
 
-/* On tablet+, the text link replaces the outline button */
-@media (min-width: 644px) {
-  .lp-nav-btn-outline.lp-nav-btn-mobile-only {
-    display: none;
-  }
+/* The outline login button is replaced by the nav-link text */
+.lp-nav-btn-outline.lp-nav-btn-mobile-only {
+  display: none;
 }
 
 .lp-nav-btn-primary {
@@ -153,11 +151,10 @@
 
 .lp-hero {
   position: relative;
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 100px 16px 60px;
+  padding: 100px 16px 48px;
   background: var(--lp-gradient);
   overflow: hidden;
 }
@@ -699,7 +696,8 @@
   }
 
   .lp-nav-link {
-    display: inline-flex;
+    padding: 8px 16px;
+    font-size: 14px;
   }
 
   .lp-nav-title {
